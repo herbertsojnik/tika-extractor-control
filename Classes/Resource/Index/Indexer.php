@@ -33,16 +33,15 @@ class Indexer extends \TYPO3\CMS\Core\Resource\Index\Indexer
         parent::__construct($storage);
     }
 
-    public function extractMetaData(File $fileObject): void
+    public function extractMetaData(File $fileObject)
     {
         if (empty($this->configuration['excludeMetadataFields'])) {
             parent::extractMetaData($fileObject);
-
             return;
         }
 
         $currentMetaData = $fileObject->getMetaData()->get();
-        $metaData = array_merge($fileObject->getMetaData()->get(), $this->getExtractorService()->extractMetaData($fileObject));
+        $metaData = array_merge($currentMetaData, $this->getExtractorService()->extractMetaData($fileObject));
 
         // Exclude specified fields but don't overwrite existing values
         $excludeMetadataFields = explode(',', $this->configuration['excludeMetadataFields']);

@@ -88,6 +88,7 @@ class RemoveFileMetadataCommand extends Command
         $folder = $storage->getFolder($folderName);
         // Generate a list of all files (eventually including sub folders)
         $files = $storage->getFilesInFolder($folder);
+       
         if ($includeSubFolders) {
             foreach ($storage->getFoldersInFolder($folder) as $subFolder) {
                 $files[] = $storage->getFilesInFolder($subFolder);
@@ -108,13 +109,13 @@ class RemoveFileMetadataCommand extends Command
         $metadataRepository = GeneralUtility::makeInstance(MetaDataRepository::class);
 
         foreach ($files as $file) {
-            $fileMetadata = $file->getMetaData()->get();
+            $fileMetadata = $file->getMetaData()->get();            
             foreach ($fields as $field) {
-                $currentValue = $fileMetadata[$field] ?? '';
+                $currentValue = $fileMetadata[$field] ?? '';                
                 try {
-                    $extractedValue = $this->extractFieldFromFile($field, $file);
+                    $extractedValue = $this->extractFieldFromFile($field, $file);                    
                     if ($currentValue && $currentValue === $extractedValue) {
-                        $fileMetadata[$field] = '';
+                        $fileMetadata[$field] = '';                        
                         $metadataRepository->update($file->getUid(), $fileMetadata);
                         $this->messageList[] = 'Removed extracted value "' . $currentValue . '" from file metadata ' . $field . ' for "' . $file->getIdentifier() . '"';
                     }
@@ -123,6 +124,7 @@ class RemoveFileMetadataCommand extends Command
                 }
             }
         }
+           
     }
 
     /**

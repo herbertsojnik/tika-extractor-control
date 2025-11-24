@@ -4,7 +4,7 @@ $EM_CONF[$_EXTKEY] = [
     'title' => 'tika Extractor Control',
     'description' => 'Configuration options for tika metadata extraction',
     'category' => 'backend',
-    'version' => '1.0.1',
+    'version' => '12.0.0',
     'state' => 'stable',
     'uploadfolder' => false,
     'createDirs' => '',
@@ -16,7 +16,7 @@ $EM_CONF[$_EXTKEY] = [
         [
             'depends' =>
                 [
-                    'typo3' => '10.4.0-10.4.99',
+                    'typo3' => '12.4.0-',
                     'tika' => '',
                 ],
             'suggests' =>
